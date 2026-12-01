@@ -152,8 +152,7 @@ Screenshots of the customized admin panel are available in the `docs/screenshots
 
 - Login Page
 - Admin Dashboard
--
-
+- Department list
 * Student List
 * Course List
 * Enrollment List
