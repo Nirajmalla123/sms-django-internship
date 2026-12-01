@@ -8,4 +8,3 @@ The project is divided into different files and folders, where each one has its 
 - **asgi.py** – This file is used to run the project with ASGI-compatible servers.
 - **wsgi.py** – It helps connect the Django project with a web server when deploying the application.
 - **manage.py** – This file is used to run Django commands, such as starting the server, creating apps, and handling database migrations.
-- **students/** – This folder contains the files and code related to managing student records.
