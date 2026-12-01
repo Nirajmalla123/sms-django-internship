@@ -66,7 +66,7 @@ python manage.py runserver
 
 Open the following URL in your browser:
 
-http://127.0.0.1:8000/admin/
+[http://127.0.0.1:8000/admin/](http://127.0.0.1:8000/admin/)
 
 Log in using your superuser credentials.
 
@@ -74,10 +74,86 @@ Log in using your superuser credentials.
 
 The project is divided into different apps and files to keep the code organized and make it easier to maintain.
 
-- **sms_project/** – This folder contains the main files needed to configure and run the Django project.
-- **settings.py** – This file is used to manage project settings, such as database connections and installed apps.
-- **urls.py** – It contains the URLs of the project and helps decide which page should open when a user visits a particular URL.
-- **asgi.py** – This file is used to run the project with ASGI-compatible servers.
-- **wsgi.py** – It helps connect the Django project with a web server when deploying the application.
-- **manage.py** – This file is used to run Django commands, such as starting the server, creating apps, and handling database migrations.
-- **students/** – This folder contains the files and code related to managing student records.
+- **sms_project/** – Contains the main configuration files of the Django project.
+- **departments/** – Handles department-related information.
+- **students/** – Contains the code for managing student records.
+- **courses/** – Handles course information and student enrollments.
+- **manage.py** – Used to execute Django commands and manage the project.
+- **requirements.txt** – Contains the Python packages required to run the project.
+- **README.md** – Provides information about the project and instructions for setting it up.
+- **docs/screenshots/** – Stores screenshots of the customized admin panel.
+
+## Model Overview
+
+The project contains four main models:
+
+### 1. Department
+
+Stores department information, including:
+
+- Department name
+- Department code
+- Description
+- Creation date
+
+### 2. Student
+
+Stores student details, including:
+
+- Full name
+- Email
+- Roll number
+- Department
+- Date of birth
+- Phone number
+- Profile image
+- Joining date
+- Active status
+
+### 3. Course
+
+Stores information about available courses, including:
+
+- Course title
+- Course code
+- Department
+- Description
+- Credit hours
+- Creation date
+
+### 4. Enrollment
+
+Connects students with their selected courses. It includes:
+
+- Student
+- Course
+- Enrollment date
+- Enrollment status (Enrolled, Completed, Dropped)
+
+A unique consDepartment Listtraint is also applied to prevent the same student from enrolling in the same course more than once.
+
+## Admin Panel Customization (Task 6)
+
+The Django admin panel has been customized using Jazzmin to make it more attractive and easier to navigate.
+
+The following customizations have been implemented:
+
+- Changed the admin site title, header, and branding.
+- Applied a different color theme and navbar style.
+- Added navigation links for different models.
+- Added icons for departments, students, courses, and enrollments.
+- Configured search fields, filters, displayed columns, and ordering for each model.
+- Set timestamp fields as read-only in the admin forms.
+- Customized the admin login page and dashboard appearance.
+
+### Screenshots
+
+Screenshots of the customized admin panel are available in the `docs/screenshots/` folder.
+
+- Login Page
+- Admin Dashboard
+-
+
+* Student List
+* Course List
+* Enrollment List
