@@ -31,12 +31,16 @@ ALLOWED_HOSTS = []
 # Application definition
 
 INSTALLED_APPS = [
+    'jazzmin',
     'django.contrib.admin',
     'django.contrib.auth',
     'django.contrib.contenttypes',
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'departments',
+    'students',
+    'courses',
 ]
 
 MIDDLEWARE = [
@@ -124,4 +128,66 @@ MAILERS = {
     'default': {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
+}
+
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media"
+
+
+JAZZMIN_SETTINGS = {
+        # Branding
+        "site_title": "SMS Management",
+        "site_header": "Student Portal Administration",
+        "site_brand": "SMS Portal",
+        "welcome_sign": "Welcome to SMS Management admin",
+        "copyright": "Student Management System",
+        # Search box in the top bar (searches these models)
+        "search_model": ["students.Student", "courses.Course"],
+        # Top navigation menu
+        "topmenu_links": [
+        {"name": "Dashboard", "url": "admin:index", "permissions": ["auth.view_user"]},
+        {"model": "students.Student"},
+        {"model": "courses.Course"},
+        {"app": "departments"},
+        ],
+        # User dropdown menu (top right)
+        "usermenu_links": [
+        {"model": "auth.user"},
+        ],
+        # Left sidebar
+        "show_sidebar": True,
+        "navigation_expanded": True,
+        "order_with_respect_to": [
+        "departments", "students", "courses",
+        "courses.course", "courses.enrollment", "auth",
+        ],
+        # Icons (Font Awesome 5 free icons)
+        "icons": {
+        "auth": "fas fa-users-cog",
+        "auth.user": "fas fa-user",
+        "auth.Group": "fas fa-users",
+        "departments.Department": "fas fa-building",
+        "students.Student": "fas fa-user-graduate",
+        "courses.Course": "fas fa-book",
+        "courses.Enrollment": "fas fa-clipboard-list",
+        },
+        "default_icon_parents": "fas fa-chevron-circle-right",
+        "default_icon_children": "fas fa-circle",
+        # Form layout on add/change pages
+        "changeform_format": "horizontal_tabs",
+        "related_modal_active": False,
+        "show_ui_builder": False,
+}
+
+
+JAZZMIN_UI_TWEAKS = {
+    "theme": "darkly",
+    "navbar": "navbar-dark navbar-primary",
+    "sidebar": "sidebar-dark-primary",
+    "brand_colour": "navbar-primary",
+    "accent": "accent-info",
+    "navbar_small_text": False,
+    "body_small_text": False,
+    "sidebar_nav_small_text": False,
+    "actions_sticky_top": False,
 }
