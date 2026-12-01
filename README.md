@@ -2,7 +2,7 @@
 
 The project is divided into different files and folders, where each one has its own purpose.
 
-- **sms_project/** – This folder contains the main files needed to configure and run the Django project.
+- **config/** – This folder contains the main files needed to configure and run the Django project.
 - **settings.py** – This file is used to manage project settings, such as database connections and installed apps.
 - **urls.py** – It contains the URLs of the project and helps decide which page should open when a user visits a particular URL.
 - **asgi.py** – This file is used to run the project with ASGI-compatible servers.
