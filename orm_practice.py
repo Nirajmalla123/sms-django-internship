@@ -258,3 +258,62 @@ def a7():
 # a7 output:
 # Top 3 courses by number of enrollments are:
 # <QuerySet [<Course: 3434 - dsa>, <Course: 834 - Web Development>, <Course: 454 - Introduction to Programming>]>
+
+# A8 - Using select_related() (1 query)
+def a8():
+    """A8 - Using select_related(), list every student's name with the department name."""
+    return Student.objects.select_related(
+        "department"
+    ).values_list("full_name", "department__name")
+
+
+# A9 - Using prefetch_related() (maximum 3 queries)
+def a9():
+    """A9 - Using prefetch_related(), print every student's enrolled course titles."""
+    return Student.objects.prefetch_related("enrollments__course")
+
+
+# A10 - Reverse ForeignKey queries
+def a10():
+    """A10 - Get students and courses from a Department,
+    enrollments from a Course, and enrollments from a Student."""
+
+    department = Department.objects.first()
+    course = Course.objects.first()
+    student = Student.objects.first()
+
+    return {
+        "department_students": department.students.all() if department else Student.objects.none(),
+        "department_courses": department.courses.all() if department else Course.objects.none(),
+        "course_enrollments": course.enrollments.all() if course else Enrollment.objects.none(),
+        "student_enrollments": student.enrollments.all() if student else Enrollment.objects.none(),
+    }
+
+
+# A11 - Students with at least 2 non-dropped enrollments
+def a11():
+    """A11 - Find students with 2 or more enrollments that are not dropped."""
+    return Student.objects.annotate(
+        active_enrollment_count=Count(
+            "enrollments",
+            filter=~Q(enrollments__status=Enrollment.Status.DROPPED)
+        )
+    ).filter(active_enrollment_count__gte=2)
+
+
+# A12 - Average course credit hours per department
+def a12():
+    """A12 - Calculate average course credit hours per department."""
+    return Course.objects.values(
+        "department__name"
+    ).annotate(
+        average_credit_hours=Avg("credit_hours")
+    )
+
+
+# Helper function for A8 and A9
+def count_queries(func):
+    """Count the number of SQL queries executed by a function."""
+    with CaptureQueriesContext(connection) as ctx:
+        list(func())
+    return len(ctx)
