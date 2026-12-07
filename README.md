@@ -156,3 +156,75 @@ Screenshots of the customized admin panel are available in the `docs/screenshots
 * Student List
 * Course List
 * Enrollment List
+
+
+## WhiteNoise Verification
+
+
+### 1. Static File Response Headers
+
+Command:
+``` curl.exe -I http://127.0.0.1:8000/static/admin/css/base.css
+```
+Output:```
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 12:44:07 GMT
+Server: WSGIServer/0.2 CPython/3.13.5
+Content-Type: text/css; charset="utf-8"
+Cache-Control: max-age=60, public
+Access-Control-Allow-Origin: *
+Vary: Accept-Encoding
+Last-Modified: Mon, 07 Dec 2026 11:48:03 GMT
+ETag: "6b164c17-5fda"
+Content-Length: 24538
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin ```
+
+
+
+
+### 2. Compressed delivery: expect "Content-Encoding: gzip"
+
+
+Command:
+``` curl -I -H "Accept-Encoding: gzip" http://127.0.0.1:8000/static/admin/css/base.css
+```
+Output:
+```
+HTTP/1.1 200 OK
+Date: Mon, 07 Dec 2026 15:49:31 GMT
+Server: WSGIServer/0.2 CPython/3.13.5
+Content-Type: text/css; charset="utf-8"
+Cache-Control: max-age=60, public
+Access-Control-Allow-Origin: *
+Vary: Accept-Encoding
+Last-Modified: Mon, 07 Dec 2026 11:48:03 GMT
+ETag: "6b164c17-5fda"
+Content-Length: 5357
+Content-Encoding: gzip
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+ ```
+
+
+### 3.Media is NOT served while DEBUG=False: expect HTTP 404
+
+
+Command:
+``` curl -I http://127.0.0.1:8000/media/students/Leo.jpg
+```
+Output:
+```
+HTTP/1.1 404 Not Found
+Date: Mon, 07 Dec 2026 15:52:55 GMT
+Server: WSGIServer/0.2 CPython/3.13.5
+Content-Type: text/html; charset=utf-8
+X-Frame-Options: DENY
+Content-Length: 179
+X-Content-Type-Options: nosniff
+Referrer-Policy: same-origin
+Cross-Origin-Opener-Policy: same-origin
+ ```
+
