@@ -118,7 +118,12 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = "static/"
+STATICFILES_DIRS = [BASE_DIR / "static"] # your source files
+STATIC_ROOT = BASE_DIR / "staticfiles" # collectstatic output (not committed)
+# Media files (files uploaded by users)
+MEDIA_URL = "media/"
+MEDIA_ROOT = BASE_DIR / "media" # uploads go to media/students/...
 
 
 # Email

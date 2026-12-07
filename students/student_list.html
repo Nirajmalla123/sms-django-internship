@@ -1,4 +1,4 @@
-
+```django
 {% extends "base.html" %}
 
 {% block title %}Student List{% endblock %}
@@ -12,6 +12,7 @@
     <table class="min-w-full divide-y divide-slate-200 bg-white">
         <thead class="bg-slate-100">
             <tr>
+                <th class="px-4 py-3 text-left text-sm font-semibold">Profile</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Name</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Email</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Status</th>
@@ -20,6 +21,19 @@
 
         <tbody class="divide-y divide-slate-200">
             <tr class="hover:bg-slate-50">
+
+                <td class="px-4 py-3">
+                    {% if student.profile_image %}
+                    <img src="{{ student.profile_image.url }}"
+                         alt="{{ student.full_name }}"
+                         class="h-10 w-10 rounded-full object-cover">
+                    {% else %}
+                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
+                        {{ student.full_name|first|upper }}
+                    </div>
+                    {% endif %}
+                </td>
+
                 <td class="px-4 py-3">Student Name</td>
                 <td class="px-4 py-3">student@example.com</td>
                 <td class="px-4 py-3">
@@ -66,3 +80,4 @@
 </div>
 
 {% endblock %}
+```
