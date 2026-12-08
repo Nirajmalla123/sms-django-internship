@@ -1,7 +1,187 @@
+
 {% extends "base.html" %}
 
 {% block title %}Student Details{% endblock %}
 
 {% block content %}
-<h1>Student Details</h1>
+
+<div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+    <h1 class="text-2xl font-bold text-slate-800">Student Details</h1>
+
+        <a href="{% url 'students:student_list' %}"
+           class="rounded-lg bg-slate-200 px-4 py-2 text-slate-800 hover:bg-slate-300">
+            Back to List
+        </a>
+    </div>
+
+<!-- Student Profile -->
+<div class="mb-6 rounded-xl bg-white p-6 shadow">
+    <div class="flex flex-col items-center gap-4 sm:flex-row">
+
+        {% if student.profile_image %}
+            <img src="{{ student.profile_image.url }}"
+                 alt="{{ student.full_name }}"
+                 class="h-28 w-28 rounded-full object-cover">
+        {% else %}
+            <div class="flex h-28 w-28 items-center justify-center rounded-full bg-indigo-100 text-3xl font-bold text-indigo-700">
+                {{ student.full_name|first|upper }}
+            </div>
+        {% endif %}
+
+        <div>
+            <h2 class="text-xl font-bold text-slate-800">
+                {{ student.full_name }}
+            </h2>
+            <p class="text-slate-500">{{ student.email }}</p>
+
+            {% if student.is_active %}
+                <span class="mt-2 inline-flex rounded-full bg-green-100 px-3 py-1 text-xs font-medium text-green-800">
+                    Active
+                </span>
+            {% else %}
+                <span class="mt-2 inline-flex rounded-full bg-red-100 px-3 py-1 text-xs font-medium text-red-800">
+                    Inactive
+                </span>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<!-- Personal Information -->
+<div class="mb-6 rounded-xl bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold text-slate-800">
+        Personal Information
+    </h2>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
+        <div>
+            <p class="text-sm text-slate-500">Full Name</p>
+            <p class="font-medium">{{ student.full_name }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Email</p>
+            <p class="font-medium">{{ student.email }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Roll Number</p>
+            <p class="font-medium">{{ student.roll_number }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Date of Birth</p>
+            <p class="font-medium">{{ student.date_of_birth|date:"M d, Y"|default:"—" }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Phone</p>
+            <p class="font-medium">{{ student.phone|default:"—" }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Joined Date</p>
+            <p class="font-medium">{{ student.joined_at|date:"M d, Y" }}</p>
+        </div>
+
+    </div>
+</div>
+
+<!-- Department Details -->
+<div class="mb-6 rounded-xl bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold text-slate-800">
+        Department Details
+    </h2>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+        <div>
+            <p class="text-sm text-slate-500">Department Name</p>
+            <p class="font-medium">{{ student.department.name }}</p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Department Code</p>
+            <p class="font-medium">{{ student.department.code }}</p>
+        </div>
+
+        <div class="sm:col-span-2">
+            <p class="text-sm text-slate-500">Description</p>
+            <p class="font-medium">
+                {{ student.department.description|default:"No description available." }}
+            </p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'students:student_list' %}?department={{ student.department_id }}"
+       class="mt-4 inline-block text-sm font-medium text-indigo-600 hover:underline">
+        View students in this department →
+    </a>
+</div>
+
+<!-- Enrolled Courses -->
+<div class="rounded-xl bg-white p-6 shadow">
+    <h2 class="mb-4 text-lg font-semibold text-slate-800">
+        Enrolled Courses
+    </h2>
+
+    <div class="overflow-x-auto">
+        <table class="min-w-full divide-y divide-slate-200">
+
+            <thead class="bg-slate-100">
+                <tr>
+                    <th class="px-4 py-3 text-left text-sm font-semibold">Course Code</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold">Course Title</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold">Credit Hours</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold">Enrollment Date</th>
+                    <th class="px-4 py-3 text-left text-sm font-semibold">Status</th>
+                </tr>
+            </thead>
+
+            <tbody class="divide-y divide-slate-200">
+
+                {% for enrollment in enrollments %}
+                <tr class="hover:bg-slate-50">
+
+                    <td class="px-4 py-3">{{ enrollment.course.code }}</td>
+                    <td class="px-4 py-3">{{ enrollment.course.title }}</td>
+                    <td class="px-4 py-3">{{ enrollment.course.credit_hours }}</td>
+                    <td class="px-4 py-3">
+                        {{ enrollment.enrolled_at|date:"M d, Y"|default:"—" }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        {% if enrollment.status == "enrolled" %}
+                            <span class="rounded-full bg-blue-100 px-2.5 py-1 text-xs font-medium text-blue-800">
+                                Enrolled
+                            </span>
+                        {% elif enrollment.status == "completed" %}
+                            <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800">
+                                Completed
+                            </span>
+                        {% elif enrollment.status == "dropped" %}
+                            <span class="rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-800">
+                                Dropped
+                            </span>
+                        {% endif %}
+                    </td>
+
+                </tr>
+
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="px-4 py-8 text-center text-slate-500">
+                        This student has no enrolled courses yet.
+                    </td>
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+</div>
+
 {% endblock %}

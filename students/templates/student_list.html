@@ -1,81 +1,132 @@
+
 {% extends "base.html" %}
 
-{% block title %}Student List{% endblock %}
+{% block title %}Students{% endblock %}
 
 {% block content %}
 
-<h1 class="mb-6 text-2xl font-bold">Student List</h1>
+<div class="mb-6">
+    <h1 class="text-2xl font-bold text-slate-800">Students</h1>
+    <p class="mt-1 text-sm text-slate-500">
+        Total students: {{ total_students }}
+    </p>
+</div>
 
-<!-- Styled Table -->
-<div class="overflow-x-auto">
-    <table class="min-w-full divide-y divide-slate-200 bg-white">
+<!-- Search and Department Filter -->
+<form method="GET" action="{% url 'students:student_list' %}"
+      class="mb-6 flex flex-col gap-3 sm:flex-row">
+
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search name, email or roll number..."
+        class="w-full rounded-lg border border-slate-300 px-4 py-2 sm:flex-1"
+    >
+
+    <select
+        name="department"
+        class="rounded-lg border border-slate-300 px-4 py-2"
+    >
+        <option value="">All departments</option>
+
+        {% for department in departments %}
+            <option value="{{ department.id }}"
+                {% if selected_department == department.id|stringformat:"s" %}
+                    selected
+                {% endif %}>
+                {{ department.name }}
+            </option>
+        {% endfor %}
+    </select>
+
+    <button type="submit"
+        class="rounded-lg bg-indigo-600 px-5 py-2 text-white hover:bg-indigo-700">
+        Search
+    </button>
+
+    <a href="{% url 'students:student_list' %}"
+       class="rounded-lg bg-slate-200 px-5 py-2 text-center text-slate-800 hover:bg-slate-300">
+        Clear
+    </a>
+</form>
+
+<!-- Student Table -->
+<div class="overflow-x-auto rounded-lg bg-white shadow">
+    <table class="min-w-full divide-y divide-slate-200">
+
         <thead class="bg-slate-100">
             <tr>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Profile</th>
-                <th class="px-4 py-3 text-left text-sm font-semibold">Name</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">Full Name</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Email</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">Roll Number</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">Department</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Status</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">Action</th>
             </tr>
         </thead>
 
         <tbody class="divide-y divide-slate-200">
+
+            {% for student in students %}
             <tr class="hover:bg-slate-50">
 
                 <td class="px-4 py-3">
                     {% if student.profile_image %}
-                    <img src="{{ student.profile_image.url }}"
-                         alt="{{ student.full_name }}"
-                         class="h-10 w-10 rounded-full object-cover">
+                        <img src="{{ student.profile_image.url }}"
+                             alt="{{ student.full_name }}"
+                             class="h-10 w-10 rounded-full object-cover">
                     {% else %}
-                    <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
-                        {{ student.full_name|first|upper }}
-                    </div>
+                        <div class="flex h-10 w-10 items-center justify-center rounded-full bg-indigo-100 font-semibold text-indigo-700">
+                            {{ student.full_name|first|upper }}
+                        </div>
                     {% endif %}
                 </td>
 
-                <td class="px-4 py-3">Student Name</td>
-                <td class="px-4 py-3">student@example.com</td>
+                <td class="px-4 py-3">{{ student.full_name }}</td>
+                <td class="px-4 py-3">{{ student.email }}</td>
+                <td class="px-4 py-3">{{ student.roll_number }}</td>
+                <td class="px-4 py-3">{{ student.department.name }}</td>
+
                 <td class="px-4 py-3">
-                    <span class="inline-flex rounded-full bg-green-100 px-2.5 py-0.5 text-xs font-medium text-green-800">
-                        Active
-                    </span>
+                    {% if student.is_active %}
+                        <span class="rounded-full bg-green-100 px-2.5 py-1 text-xs font-medium text-green-800">
+                            Active
+                        </span>
+                    {% else %}
+                        <span class="rounded-full bg-red-100 px-2.5 py-1 text-xs font-medium text-red-800">
+                            Inactive
+                        </span>
+                    {% endif %}
+                </td>
+
+                <td class="px-4 py-3">
+                    <a href="{% url 'students:student_detail' student.id %}"
+                    class="rounded-lg bg-indigo-600 px-3 py-2 text-xs text-white hover:bg-indigo-700">
+                        View Details
+                    </a>
+                </td>
+
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="7" class="px-4 py-10 text-center text-slate-500">
+                    <p class="font-medium">No students found.</p>
+                    <p class="mt-1 text-sm">
+                        Try changing your search or department filter.
+                    </p>
+                    <a href="{% url 'students:student_list' %}"
+                       class="mt-3 inline-block text-indigo-600 hover:underline">
+                        Clear all filters
+                    </a>
                 </td>
             </tr>
+            {% endfor %}
+
         </tbody>
     </table>
-</div>
-
-<!-- Buttons -->
-<div class="mt-6 flex flex-wrap gap-3">
-    <button class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
-        Primary
-    </button>
-
-    <button class="rounded-lg bg-slate-200 px-4 py-2 text-slate-800 hover:bg-slate-300">
-        Secondary
-    </button>
-
-    <button class="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700">
-        Danger
-    </button>
-</div>
-
-<!-- Form -->
-<div class="mt-6 max-w-md rounded-xl bg-white p-5 shadow">
-    <label for="student_name" class="mb-2 block text-sm font-medium text-slate-700">
-        Student Name
-    </label>
-
-    <input
-        type="text"
-        id="student_name"
-        class="w-full rounded-lg border border-slate-300 px-3 py-2 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-200"
-        placeholder="Enter student name"
-    >
-
-    <p class="mt-1 text-sm text-red-600">
-        This field is required.
-    </p>
 </div>
 
 {% endblock %}
