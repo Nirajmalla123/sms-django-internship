@@ -228,3 +228,13 @@ Referrer-Policy: same-origin
 Cross-Origin-Opener-Policy: same-origin
  ```
 
+## Responsive Layout Testing
+
+### Mobile View (375px)
+![Mobile View](docs/screenshots/mobile.png)
+
+### Tablet View (768px)
+![Tablet View](docs/screenshots/tablet.png)
+
+### Desktop View (1280px)
+![Desktop View](docs/screenshots/desktop.png)

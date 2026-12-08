@@ -1,5 +1,6 @@
 from django.urls import path
+from departments.views import department_list
 app_name = "departments" # use "students" and "courses" in the other two apps
 urlpatterns = [
-# Views and routes are added in Week 2.
+    path('department_list/', department_list, name='department_list'),
 ]
