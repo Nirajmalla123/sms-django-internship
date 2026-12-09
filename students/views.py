@@ -41,7 +41,7 @@ def student_list(request):
         "selected_department": department_id,
     }
 
-    return render(request, "student_list.html", context)
+    return render(request, "students/student_list.html", context)
 
 
 
@@ -62,4 +62,4 @@ def student_detail(request, student_id):
         "enrollments": enrollments,
     }
 
-    return render(request, "student_detail.html", context)
+    return render(request, "students/student_detail.html", context)

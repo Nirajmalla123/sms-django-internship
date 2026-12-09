@@ -17,6 +17,10 @@ def department_list(request):
 
     return render(
         request,
-        "department_list.html",
+        "departments/department_list.html",
         context
     )
+
+
+def department_create(request):
+    return render(request, "departments/department_form.html")

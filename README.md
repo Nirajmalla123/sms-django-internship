@@ -164,7 +164,8 @@ Screenshots of the customized admin panel are available in the `docs/screenshots
 ### 1. Static File Response Headers
 
 Command:
-``` curl.exe -I http://127.0.0.1:8000/static/admin/css/base.css
+``` 
+curl.exe -I http://127.0.0.1:8000/static/admin/css/base.css
 ```
 Output:```
 HTTP/1.1 200 OK
@@ -188,7 +189,8 @@ Cross-Origin-Opener-Policy: same-origin ```
 
 
 Command:
-``` curl -I -H "Accept-Encoding: gzip" http://127.0.0.1:8000/static/admin/css/base.css
+```
+ curl -I -H "Accept-Encoding: gzip" http://127.0.0.1:8000/static/admin/css/base.css
 ```
 Output:
 ```
@@ -213,7 +215,8 @@ Cross-Origin-Opener-Policy: same-origin
 
 
 Command:
-``` curl -I http://127.0.0.1:8000/media/students/Leo.jpg
+``` 
+curl -I http://127.0.0.1:8000/media/students/Leo.jpg
 ```
 Output:
 ```

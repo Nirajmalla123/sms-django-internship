@@ -18,4 +18,4 @@ def course_list(request):
         "courses": courses,
     }
 
-    return render(request, "course_list.html", context)
+    return render(request, "courses/course_list.html", context)
