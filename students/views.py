@@ -1,48 +1,56 @@
-from django.shortcuts import render,get_object_or_404
+from django.shortcuts import render,get_object_or_404,redirect
 from django.db.models import Q
 
 from students.models import Student
 from departments.models import Department
 
+from .forms import StudentSearchForm, StudentForm
+
+
 # Create your views here.
 
 def student_list(request):
+
+    form = StudentSearchForm(request.GET or None)
+
     students = Student.objects.select_related("department")
 
-    # Search filter
-    query = request.GET.get("q", "").strip()
+    if form.is_valid():
 
-    if query:
-        students = students.filter(
-            Q(full_name__icontains=query) |
-            Q(email__icontains=query) |
-            Q(roll_number__icontains=query)
-        )
+        # Search by name, email or roll number
+        q = form.cleaned_data["q"]
 
-    # Department filter
-    department_id = request.GET.get("department", "")
+        if q:
+            students = students.filter(
+                Q(full_name__icontains=q) |
+                Q(email__icontains=q) |
+                Q(roll_number__icontains=q)
+            )
 
-    if department_id.isdigit():
-        students = students.filter(department_id=department_id)
+        # Filter by department
+        department = form.cleaned_data["department"]
 
-    # Explicit ordering
+        if department:
+            students = students.filter(department=department)
+
+        # Filter by active/inactive status
+        status = form.cleaned_data["status"]
+
+        if status == "active":
+            students = students.filter(is_active=True)
+
+        elif status == "inactive":
+            students = students.filter(is_active=False)
+
     students = students.order_by("full_name")
-
-    # Total matching students
-    total_students = students.count()
-
-    departments = Department.objects.order_by("name")
 
     context = {
         "students": students,
-        "total_students": total_students,
-        "departments": departments,
-        "query": query,
-        "selected_department": department_id,
+        "total_students": students.count(),
+        "form": form,
     }
 
     return render(request, "students/student_list.html", context)
-
 
 
 
@@ -63,3 +71,53 @@ def student_detail(request, student_id):
     }
 
     return render(request, "students/student_detail.html", context)
+
+
+def student_create(request):
+
+    if request.method == "POST":
+        form = StudentForm(request.POST, request.FILES)
+
+        if form.is_valid():
+            form.save()
+            return redirect("students:student_list")
+
+    else:
+        form = StudentForm()
+
+    return render(
+        request,
+        "students/student_form.html",
+        {
+            "form": form,
+            "title": "Add Student"
+        }
+    )
+
+
+
+def student_update(request, pk):
+
+    student = get_object_or_404(Student, pk=pk)
+
+    if request.method == "POST":
+        form = StudentForm(
+            request.POST,
+            request.FILES,
+            instance=student
+        )
+
+        if form.is_valid():
+            form.save()
+            return redirect("students:student_detail", student_id=student.pk)
+
+    else:
+        form = StudentForm(instance=student)
+
+    context = {
+        "form": form,
+        "student": student,
+        "title": "Edit Student"
+    }
+
+    return render(request, "students/student_form.html", context)

@@ -6,14 +6,25 @@
 {% block content %}
 
 <div class="mb-6 flex flex-wrap items-center justify-between gap-3">
+
     <h1 class="text-2xl font-bold text-slate-800">Student Details</h1>
 
+    <div class="flex gap-3">
+
+        <!-- Edit Student -->
+        <a href="{% url 'students:student_update' student.pk %}"
+           class="rounded-lg bg-indigo-600 px-4 py-2 text-white hover:bg-indigo-700">
+            Edit Student
+        </a>
+
+        <!-- Back to List -->
         <a href="{% url 'students:student_list' %}"
            class="rounded-lg bg-slate-200 px-4 py-2 text-slate-800 hover:bg-slate-300">
             Back to List
         </a>
-    </div>
 
+    </div>
+</div>
 <!-- Student Profile -->
 <div class="mb-6 rounded-xl bg-white p-6 shadow">
     <div class="flex flex-col items-center gap-4 sm:flex-row">

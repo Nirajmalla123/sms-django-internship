@@ -1,6 +1,7 @@
-from django.shortcuts import render
+from django.shortcuts import render,redirect
 from django.db.models import Count
 from .models import Department
+
 
 
 # Create your views here.
@@ -22,5 +23,68 @@ def department_list(request):
     )
 
 
+
+
 def department_create(request):
-    return render(request, "departments/department_form.html")
+
+    values = {
+        "name": "",
+        "code": "",
+        "description": "",
+    }
+
+    errors = {}
+
+    if request.method == "POST":
+
+        # 1. Get values and remove extra spaces
+        values = {
+            "name": request.POST.get("name", "").strip(),
+            "code": request.POST.get("code", "").strip(),
+            "description": request.POST.get("description", "").strip(),
+        }
+
+        name = values["name"]
+        code = values["code"]
+        description = values["description"]
+
+        # 2. Required field validation
+        if not name:
+            errors["name"] = "Department name is required."
+
+        if not code:
+            errors["code"] = "Department code is required."
+
+        # 3. Maximum length validation
+        if len(name) > 100:
+            errors["name"] = "Name cannot exceed 100 characters."
+
+        if len(code) > 20:
+            errors["code"] = "Code cannot exceed 20 characters."
+
+        # 4. Case-insensitive duplicate validation
+        if name and Department.objects.filter(name__iexact=name).exists():
+            errors["name"] = "A department with this name already exists."
+
+        if code and Department.objects.filter(code__iexact=code).exists():
+            errors["code"] = "A department with this code already exists."
+
+        # 5. Create department if there are no errors
+        if not errors:
+            Department.objects.create(
+                name=name,
+                code=code,
+                description=description
+            )
+
+            return redirect("departments:department_list")
+
+    # 6. Render form with values and errors
+    return render(
+        request,
+        "departments/department_form.html",
+        {
+            "values": values,
+            "errors": errors,
+        }
+    )
