@@ -1,4 +1,4 @@
-
+```django
 {% extends "base.html" %}
 
 {% block title %}Department List{% endblock %}
@@ -13,10 +13,11 @@
         <h1 class="text-2xl font-bold text-slate-800">
             Department List
         </h1>
-    <a href="{% url 'departments:department_create' %}"
-    class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
-        + Add Department
-    </a>
+
+        <a href="{% url 'departments:department_create' %}"
+           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            + Add Department
+        </a>
 
     </div>
 
@@ -60,6 +61,25 @@
 
             </div>
 
+            <!-- Actions -->
+            <div class="mt-4 flex justify-end gap-3 border-t border-slate-200 pt-4">
+
+                <!-- Edit Icon -->
+                <a href=""
+                   class="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-800"
+                   title="Edit Department">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                </a>
+
+                <!-- Delete Icon -->
+                <a href="{% url 'departments:department_delete' department.pk %}"
+                   class="rounded-lg p-2 text-red-600 hover:bg-red-50 hover:text-red-800"
+                   title="Delete Department">
+                    <i class="fa-solid fa-trash-can"></i>
+                </a>
+
+            </div>
+
         </div>
 
         {% empty %}
@@ -77,3 +97,4 @@
 </div>
 
 {% endblock %}
+```

@@ -1,7 +1,10 @@
-from django.shortcuts import render,redirect
+from django.shortcuts import render,redirect,get_object_or_404
 from django.db.models import Count
 from .models import Department
 
+
+from django.contrib import messages
+from django.db.models import ProtectedError
 
 
 # Create your views here.
@@ -88,3 +91,39 @@ def department_create(request):
             "errors": errors,
         }
     )
+
+
+
+
+def department_delete(request, pk):
+    department = get_object_or_404(Department, pk=pk)
+
+    if request.method == "POST":
+        try:
+            department.delete()
+
+        except ProtectedError:
+            messages.error(
+                request,
+                f"Cannot delete {department.name}: students are still assigned to it.",
+            )
+            return redirect("departments:detail", pk=department.pk)
+
+        messages.success(
+            request,
+            f"Department {department.name} was deleted."
+        )
+        return redirect("departments:list")
+
+    context = {
+        "department": department,
+        "student_count": department.students.count(),
+        "course_count": department.courses.count(),
+    }
+
+    return render(
+        request,
+        "departments/department_confirm_delete.html",
+        context
+    )
+    

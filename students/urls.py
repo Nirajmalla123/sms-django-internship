@@ -7,4 +7,5 @@ urlpatterns = [
     path('student_detail/<int:student_id>/', student_detail, name='student_detail'),
     path("create/", student_create, name="student_create"),
     path("<int:pk>/edit/",student_update, name="student_update"),
+    # path('<int:pk>/delete/',student_delete,name='delete'),
 ]

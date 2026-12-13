@@ -7,6 +7,11 @@ from departments.models import Department
 from .forms import StudentSearchForm, StudentForm
 
 
+from django.contrib import messages
+
+from django.views.decorators.http import require_http_methods
+
+
 # Create your views here.
 
 def student_list(request):
@@ -80,6 +85,10 @@ def student_create(request):
 
         if form.is_valid():
             form.save()
+            # inside student_create, after form.save():
+            student = form.save()
+            messages.success(request, f"Student {student.full_name} was created successfully.")
+            return redirect("students:detail", pk=student.pk)
             return redirect("students:student_list")
 
     else:
@@ -121,3 +130,28 @@ def student_update(request, pk):
     }
 
     return render(request, "students/student_form.html", context)
+
+
+
+
+
+# @require_http_methods(["GET", "POST"])
+# def student_delete(request, pk):
+#     student = get_object_or_404(Student, pk=pk)
+
+#     if request.method == "POST":
+#         student_name = student.full_name
+#         student.delete()
+
+#         messages.success(
+#             request,
+#             f"Student '{student_name}' deleted successfully."
+#         )
+
+#         return redirect("students:student_list")
+
+#     return render(
+#         request,
+#         "students/student_confirm_delete.html",
+#         {"student": student}
+#     )
