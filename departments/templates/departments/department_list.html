@@ -15,7 +15,7 @@
         </h1>
 
         <a href="{% url 'departments:department_create' %}"
-           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
             + Add Department
         </a>
 
@@ -63,18 +63,21 @@
 
             <!-- Actions -->
             <div class="mt-4 flex justify-end gap-3 border-t border-slate-200 pt-4">
-
+                <!-- View Icon -->
+                <a href="{% url 'departments:department_detail' department.pk %}"
+                    class="rounded-lg p-2 text-blue-600 hover:bg-blue-50" title="View Department">
+                    <i class="fa-solid fa-eye"></i>
+                </a>
                 <!-- Edit Icon -->
                 <a href="{% url 'departments:department_update' department.pk %}"
-                   class="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-800"
-                   title="Edit Department">
+                    class="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50 hover:text-indigo-800"
+                    title="Edit Department">
                     <i class="fa-solid fa-pen-to-square"></i>
                 </a>
 
                 <!-- Delete Icon -->
                 <a href="{% url 'departments:department_delete' department.pk %}"
-                   class="rounded-lg p-2 text-red-600 hover:bg-red-50 hover:text-red-800"
-                   title="Delete Department">
+                    class="rounded-lg p-2 text-red-600 hover:bg-red-50 hover:text-red-800" title="Delete Department">
                     <i class="fa-solid fa-trash-can"></i>
                 </a>
 

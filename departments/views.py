@@ -170,3 +170,20 @@ def department_update(request, pk):
     }
 
     return render(request, "departments/department_form.html", context)
+
+
+def department_detail(request, pk):
+
+    department = get_object_or_404(Department, pk=pk)
+
+    context = {
+        "department": department,
+        "student_count": department.students.count(),
+        "course_count": department.courses.count(),
+    }
+
+    return render(
+        request,
+        "departments/department_detail.html",
+        context
+    )

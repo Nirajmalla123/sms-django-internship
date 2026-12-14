@@ -1,0 +1,42 @@
+
+{% extends "base.html" %}
+
+{% block title %}{{ title }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto rounded-xl bg-white p-6 shadow">
+
+    <h1 class="mb-6 text-2xl font-bold">{{ title }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for field in form %}
+            <div class="mb-4">
+                <label class="mb-1 block text-sm font-medium">
+                    {{ field.label }}
+                </label>
+
+                {{ field }}
+
+                {% if field.errors %}
+                    <p class="mt-1 text-sm text-red-600">
+                        {{ field.errors }}
+                    </p>
+                {% endif %}
+            </div>
+        {% endfor %}
+
+        <button type="submit"
+                class="rounded-lg bg-indigo-600 px-4 py-2 text-white">
+            Save Course
+        </button>
+
+        <a href="{% url 'courses:course_list' %}"
+           class="ml-3 text-gray-600 hover:underline">
+            Cancel
+        </a>
+    </form>
+
+</div>
+{% endblock %}
