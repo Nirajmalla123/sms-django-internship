@@ -6,7 +6,7 @@ from .models import Department
 from django.contrib import messages
 from django.db.models import ProtectedError
 
-
+from .forms import DepartmentForm
 # Create your views here.
 
 def department_list(request):
@@ -96,24 +96,21 @@ def department_create(request):
 
 
 def department_delete(request, pk):
+
     department = get_object_or_404(Department, pk=pk)
 
     if request.method == "POST":
-        try:
-            department.delete()
 
-        except ProtectedError:
-            messages.error(
-                request,
-                f"Cannot delete {department.name}: students are still assigned to it.",
-            )
-            return redirect("departments:detail", pk=department.pk)
+        department_name = department.name
+
+        department.delete()
 
         messages.success(
             request,
-            f"Department {department.name} was deleted."
+            f"Department {department_name} and its related students and courses were deleted successfully."
         )
-        return redirect("departments:list")
+
+        return redirect("departments:department_list")
 
     context = {
         "department": department,
@@ -127,3 +124,49 @@ def department_delete(request, pk):
         context
     )
     
+def department_update(request, pk):
+
+    department = get_object_or_404(Department, pk=pk)
+
+    if request.method == "POST":
+
+        values = {
+            "name": request.POST.get("name", ""),
+            "code": request.POST.get("code", ""),
+            "description": request.POST.get("description", ""),
+        }
+
+        errors = {}
+
+        if not values["name"]:
+            errors["name"] = "Department name is required."
+
+        if not values["code"]:
+            errors["code"] = "Department code is required."
+
+        if not errors:
+            department.name = values["name"]
+            department.code = values["code"]
+            department.description = values["description"]
+            department.save()
+
+            messages.success(request, "Department updated successfully.")
+            return redirect("departments:department_list")
+
+    else:
+        values = {
+            "name": department.name,
+            "code": department.code,
+            "description": department.description,
+        }
+
+        errors = {}
+
+    context = {
+        "department": department,
+        "values": values,
+        "errors": errors,
+        "title": "Edit Department",
+    }
+
+    return render(request, "departments/department_form.html", context)
