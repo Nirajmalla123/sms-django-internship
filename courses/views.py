@@ -1,10 +1,14 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.db.models import Count
-from .models import Course
+from .models import Course, Enrollment
 
 
 from django.contrib import messages
-from .forms import CourseForm
+
+
+from django.db import IntegrityError
+from .forms import CourseForm, EnrollmentForm
+
 
 # Create your views here.
 
@@ -104,4 +108,94 @@ def course_delete(request, pk):
 
     return render(request, "courses/course_confirm_delete.html", {
         "course": course,
+    })
+    
+    
+    
+    
+    # Enrollment List
+def enrollment_list(request):
+    enrollments = Enrollment.objects.select_related(
+        "student",
+        "course"
+    ).all()
+
+    return render(request, "courses/enrollment_list.html", {
+        "enrollments": enrollments,
+    })
+
+
+# Enrollment Create
+def enrollment_create(request):
+    if request.method == "POST":
+        form = EnrollmentForm(request.POST)
+
+        if form.is_valid():
+            try:
+                form.save()
+                messages.success(request, "Enrollment created successfully.")
+                return redirect("courses:enrollment_list")
+
+            except IntegrityError:
+                form.add_error(None, "This student is already enrolled in this course.")
+
+    else:
+        form = EnrollmentForm()
+
+    return render(request, "courses/enrollment_form.html", {
+        "form": form,
+        "title": "Add Enrollment",
+    })
+
+
+# Enrollment Detail
+def enrollment_detail(request, pk):
+    enrollment = get_object_or_404(
+        Enrollment.objects.select_related("student", "course"),
+        pk=pk
+    )
+
+    return render(request, "courses/enrollment_detail.html", {
+        "enrollment": enrollment,
+    })
+
+
+# Enrollment Update
+def enrollment_update(request, pk):
+    enrollment = get_object_or_404(Enrollment, pk=pk)
+
+    if request.method == "POST":
+        form = EnrollmentForm(request.POST, instance=enrollment)
+
+        if form.is_valid():
+            try:
+                form.save()
+                messages.success(request, "Enrollment updated successfully.")
+                return redirect("courses:enrollment_list")
+
+            except IntegrityError:
+                form.add_error(None, "This student is already enrolled in this course.")
+
+    else:
+        form = EnrollmentForm(instance=enrollment)
+
+    return render(request, "courses/enrollment_form.html", {
+        "form": form,
+        "enrollment": enrollment,
+        "title": "Edit Enrollment",
+    })
+
+
+# Enrollment Delete
+def enrollment_delete(request, pk):
+    enrollment = get_object_or_404(Enrollment, pk=pk)
+
+    if request.method == "POST":
+        enrollment.delete()
+
+        messages.success(request, "Enrollment deleted successfully.")
+        return redirect("courses:enrollment_list")
+
+    return render(request, "courses/enrollment_confirm_delete.html", {
+        "enrollment": enrollment,
     })

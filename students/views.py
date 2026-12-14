@@ -88,7 +88,7 @@ def student_create(request):
             # inside student_create, after form.save():
             student = form.save()
             messages.success(request, f"Student {student.full_name} was created successfully.")
-            return redirect("students:detail", pk=student.pk)
+            return redirect("students:student_detail", pk=student.pk)
             return redirect("students:student_list")
 
     else:
@@ -131,7 +131,25 @@ def student_update(request, pk):
 
     return render(request, "students/student_form.html", context)
 
+def student_delete(request, pk):
+    student = get_object_or_404(Student, pk=pk)
 
+    if request.method == "POST":
+        student_name = student.full_name
+        student.delete()
+
+        messages.success(
+            request,
+            f"Student {student_name} and their enrollments deleted successfully."
+        )
+
+        return redirect("students:student_list")
+
+    return render(
+        request,
+        "students/student_confirm_delete.html",
+        {"student": student}
+    )
 
 
 

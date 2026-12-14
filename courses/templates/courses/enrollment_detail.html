@@ -1,0 +1,53 @@
+
+{% extends "base.html" %}
+
+{% block title %}Enrollment Details{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-2xl rounded-xl bg-white p-6 shadow">
+
+    <h1 class="mb-6 text-2xl font-bold text-slate-800">
+        Enrollment Details
+    </h1>
+
+    <div class="space-y-4">
+
+        <div>
+            <p class="text-sm text-slate-500">Student</p>
+            <p class="font-semibold text-slate-800">
+                {{ enrollment.student.full_name }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Course</p>
+            <p class="font-semibold text-slate-800">
+                {{ enrollment.course.title }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Status</p>
+            <p class="font-semibold text-slate-800">
+                {{ enrollment.get_status_display }}
+            </p>
+        </div>
+
+        <div>
+            <p class="text-sm text-slate-500">Enrolled At</p>
+            <p class="font-semibold text-slate-800">
+                {{ enrollment.enrolled_at|date:"M d, Y H:i" }}
+            </p>
+        </div>
+
+    </div>
+
+    <a href="{% url 'courses:enrollment_list' %}"
+       class="mt-6 inline-block text-indigo-600 hover:underline">
+        Back to Enrollments
+    </a>
+
+</div>
+
+{% endblock %}

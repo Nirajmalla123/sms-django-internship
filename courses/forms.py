@@ -1,6 +1,5 @@
 from django import forms
-from .models import Course
-
+from .models import Course,Enrollment
 
 class CourseForm(forms.ModelForm):
     class Meta:
@@ -28,6 +27,27 @@ class CourseForm(forms.ModelForm):
                 "rows": 3,
             }),
             "credit_hours": forms.NumberInput(attrs={
+                "class": "w-full rounded-lg border p-2",
+            }),
+        }
+        
+        
+
+
+
+class EnrollmentForm(forms.ModelForm):
+    class Meta:
+        model = Enrollment
+        fields = ["student", "course", "status"]
+
+        widgets = {
+            "student": forms.Select(attrs={
+                "class": "w-full rounded-lg border p-2",
+            }),
+            "course": forms.Select(attrs={
+                "class": "w-full rounded-lg border p-2",
+            }),
+            "status": forms.Select(attrs={
                 "class": "w-full rounded-lg border p-2",
             }),
         }

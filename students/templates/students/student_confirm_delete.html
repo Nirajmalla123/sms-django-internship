@@ -1,0 +1,44 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Delete Student{% endblock %}
+
+{% block content %}
+
+<div class="mx-auto max-w-2xl rounded-xl bg-white p-6 shadow-sm">
+
+    <h1 class="mb-4 text-2xl font-bold text-red-600">
+        Delete Student
+    </h1>
+
+    <p class="mb-4 text-slate-700">
+        Are you sure you want to delete
+        <strong>{{ student.full_name }}</strong>?
+    </p>
+
+    <div class="mb-6 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+        <strong>Warning:</strong>
+        Deleting this student will also permanently delete all enrollments
+        associated with this student.
+    </div>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <div class="flex gap-3">
+            <button type="submit"
+                    class="rounded-lg bg-red-600 px-5 py-2 text-white hover:bg-red-700">
+                Yes, Delete
+            </button>
+
+            <a href="{% url 'students:student_list' %}"
+               class="rounded-lg bg-slate-200 px-5 py-2 text-slate-700 hover:bg-slate-300">
+                Cancel
+            </a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}
+```
