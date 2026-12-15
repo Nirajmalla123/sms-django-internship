@@ -11,6 +11,7 @@ from django.contrib import messages
 
 from django.views.decorators.http import require_http_methods
 
+from django.db.models.functions import Lower
 
 # Create your views here.
 
@@ -19,6 +20,26 @@ def student_list(request):
     form = StudentSearchForm(request.GET or None)
 
     students = Student.objects.select_related("department")
+    sort = request.GET.get("sort", "name")
+    # sorting by name
+
+    sort_options = {
+        "newest": ["-joined_at", "-id"],
+        "oldest": ["joined_at", "id"],
+        "roll": ["roll_number", "id"],
+    }
+
+    if sort not in sort_options and sort not in ("name", "-name"):
+        sort = "name"
+
+    if sort == "name":
+        students = students.order_by(Lower("full_name"), "id")
+
+    elif sort == "-name":
+        students = students.order_by(Lower("full_name").desc(), "-id")
+
+    else:
+        students = students.order_by(*sort_options[sort])
 
     if form.is_valid():
 
@@ -47,12 +68,13 @@ def student_list(request):
         elif status == "inactive":
             students = students.filter(is_active=False)
 
-    students = students.order_by("full_name")
+
 
     context = {
         "students": students,
         "total_students": students.count(),
         "form": form,
+        "sort": sort,
     }
 
     return render(request, "students/student_list.html", context)

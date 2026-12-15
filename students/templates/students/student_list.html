@@ -75,10 +75,30 @@
         <thead class="bg-slate-100">
             <tr>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Profile</th>
-                <th class="px-4 py-3 text-left text-sm font-semibold">Full Name</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">
+                    <a
+                        href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}{% if request.GET.department %}department={{ request.GET.department|urlencode }}&{% endif %}{% if request.GET.status %}status={{ request.GET.status|urlencode }}&{% endif %}sort={% if sort == 'name' %}-name{% else %}name{% endif %}">
+                        Full Name
+                        {% if sort == 'name' %}↑{% elif sort == '-name' %}↓{% else %}↑{% endif %}
+                    </a>
+                </th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Email</th>
-                <th class="px-4 py-3 text-left text-sm font-semibold">Roll Number</th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">
+                    <a
+                        href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}{% if request.GET.department %}department={{ request.GET.department|urlencode }}&{% endif %}{% if request.GET.status %}status={{ request.GET.status|urlencode }}&{% endif %}sort=roll">
+                        Roll Number
+                        {% if sort == 'roll' %}↑{% endif %}
+                    </a>
+                </th>
+                <th class="px-4 py-3 text-left text-sm font-semibold">
+                    <a
+                        href="?{% if request.GET.q %}q={{ request.GET.q|urlencode }}&{% endif %}{% if request.GET.department %}department={{ request.GET.department|urlencode }}&{% endif %}{% if request.GET.status %}status={{ request.GET.status|urlencode }}&{% endif %}sort={% if sort == 'newest' %}oldest{% else %}newest{% endif %}">
+                        Joined Date
+                        {% if sort == 'newest' %}↓{% elif sort == 'oldest' %}↑{% endif %}
+                    </a>
+                </th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Department</th>
+
                 <th class="px-4 py-3 text-left text-sm font-semibold">Status</th>
                 <th class="px-4 py-3 text-left text-sm font-semibold">Action</th>
             </tr>
@@ -104,6 +124,9 @@
                 <td class="px-4 py-3">{{ student.full_name }}</td>
                 <td class="px-4 py-3">{{ student.email }}</td>
                 <td class="px-4 py-3">{{ student.roll_number }}</td>
+                <td class="px-4 py-3">
+                    {{ student.joined_at|date:"d M Y" }}
+                </td>
                 <td class="px-4 py-3">{{ student.department.name }}</td>
 
                 <td class="px-4 py-3">
@@ -117,9 +140,9 @@
                     </span>
                     {% endif %}
                 </td>
-                
+
                 <!-- Action Buttons -->
-                 
+
                 <td class="px-4 py-3">
                     <div class="flex items-center gap-2">
 

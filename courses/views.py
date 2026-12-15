@@ -1,5 +1,5 @@
 from django.shortcuts import render, redirect, get_object_or_404
-from django.db.models import Count
+from django.db.models import Q, Count
 from .models import Course, Enrollment
 
 
@@ -9,33 +9,81 @@ from django.contrib import messages
 from django.db import IntegrityError
 from .forms import CourseForm, EnrollmentForm
 
+from departments.models import Department
 
 # Create your views here.
 
 
 
-def course_list(request):
-    courses = Course.objects.select_related(
-        "department"
-    ).annotate(
-        enrollment_count=Count("enrollments")
-    )
-
-    context = {
-        "courses": courses,
-    }
-
-    return render(request, "courses/course_list.html", context)
-
-# # Course List
 # def course_list(request):
-#     courses = Course.objects.select_related("department").all()
+
 
 #     context = {
 #         "courses": courses,
 #     }
 
 #     return render(request, "courses/course_list.html", context)
+
+
+
+
+
+
+def course_list(request):
+
+  
+    # 1. Get all courses and count enrollments
+  
+    courses = Course.objects.select_related("department").annotate(
+        enrollment_count=Count("enrollments") )
+
+    # 2. Search by course title or course code
+    
+    q = request.GET.get("q", "").strip()
+
+    if q:
+        courses = courses.filter(
+            Q(title__icontains=q) |
+            Q(code__icontains=q)
+        )
+
+    # 3. Filter courses by department
+    
+    department = request.GET.get("department", "")
+
+    if department:
+        courses = courses.filter(department_id=department)
+
+    # 4. Course sorting options (whitelist)
+    
+    sort_options = {
+        "title": ["title", "id"],
+        "code": ["code", "id"],
+        "credits": ["credit_hours", "id"],
+        "newest": ["-created_at", "-id"],
+        "popular": ["-enrollment_count", "id"],
+    }
+
+    # 5. Get and validate sorting parameter
+    
+    sort = request.GET.get("sort", "title")
+
+    if sort not in sort_options:
+        sort = "title"
+
+    courses = courses.order_by(*sort_options[sort])
+
+    # 6. Prepare template contex
+    
+    context = {
+        "courses": courses,
+        "q": q,
+        "department": department,
+        "sort": sort,
+        "departments": Department.objects.all(),
+    }
+
+    return render(request, "courses/course_list.html", context)
 
 
 # Course Create
@@ -109,6 +157,13 @@ def course_delete(request, pk):
     return render(request, "courses/course_confirm_delete.html", {
         "course": course,
     })
+    
+    
+
+
+    
+    
+    
     
     
     

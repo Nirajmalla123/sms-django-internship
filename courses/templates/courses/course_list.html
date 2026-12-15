@@ -1,4 +1,3 @@
-
 {% extends "base.html" %}
 
 {% block title %}Course List{% endblock %}
@@ -20,11 +19,88 @@
         </div>
 
         <a href="{% url 'courses:course_create' %}"
-           class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+            class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700">
             + Add Course
         </a>
     </div>
 
+    <!-- Search and Filter Form -->
+    <form method="get" action="{% url 'courses:course_list' %}" class="rounded-xl bg-white p-5 shadow">
+
+        <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+
+            <!-- Search -->
+            <div>
+                <label class="mb-1 block text-sm font-medium text-slate-700">
+                    Search
+                </label>
+                <input type="text" name="q" value="{{ q }}" placeholder="Search by course title or code"
+                    class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm">
+            </div>
+
+            <!-- Department -->
+            <div>
+                <label class="mb-1 block text-sm font-medium text-slate-700">
+                    Department
+                </label>
+                <select name="department">
+
+                    <option value="">All departments</option>
+
+                    {% for dept in departments %}
+                        {% with dept_id=dept.id|stringformat:"s" %}
+                            <option value="{{ dept.id }}" {% if department == dept_id %}selected{% endif %}>
+                                {{ dept.name }}
+                            </option>
+                        {% endwith %}
+                    {% endfor %}
+
+                </select>
+            </div>
+
+        </div>
+
+        <div class="mt-4 flex gap-3">
+
+            <button type="submit"
+                class="rounded-lg bg-indigo-600 px-5 py-2 text-sm font-medium text-white hover:bg-indigo-700">
+                Search
+            </button>
+
+            <a href="{% url 'courses:course_list' %}"
+                class="rounded-lg bg-slate-200 px-5 py-2 text-sm text-slate-800 hover:bg-slate-300">
+                Clear
+            </a>
+
+        </div>
+
+    </form>
+
+    <!-- Course Sorting -->
+    <div class="flex items-center justify-between rounded-xl bg-white p-4 shadow">
+
+        <p class="text-sm font-medium text-slate-700">
+            Sort Courses
+        </p>
+
+        <form method="get" action="{% url 'courses:course_list' %}">
+
+            <input type="hidden" name="q" value="{{ q }}">
+            <input type="hidden" name="department" value="{{ department }}">
+
+            <select name="sort" onchange="this.form.submit()"
+                class="rounded-lg border border-slate-300 px-3 py-2 text-sm">
+
+                <option value="title" {% if sort == 'title' %}selected{% endif %}>Title (A-Z)</option>
+                <option value="code" {% if sort == 'code' %}selected{% endif %}>Course Code</option>
+                <option value="credits" {% if sort == 'credits' %}selected{% endif %}>Credit Hours</option>
+                <option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest</option>
+                <option value="popular" {% if sort == 'popular' %}selected{% endif %}>Most Popular</option>
+            </select>
+
+        </form>
+
+    </div>
     <!-- Course Cards -->
     <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
 
@@ -69,20 +145,17 @@
             <div class="mt-4 flex justify-end gap-3 border-t border-slate-200 pt-4">
 
                 <a href="{% url 'courses:course_detail' course.pk %}"
-                   class="rounded-lg p-2 text-blue-600 hover:bg-blue-50"
-                   title="View Course">
+                    class="rounded-lg p-2 text-blue-600 hover:bg-blue-50" title="View Course">
                     <i class="fa-solid fa-eye"></i>
                 </a>
 
                 <a href="{% url 'courses:course_update' course.pk %}"
-                   class="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50"
-                   title="Edit Course">
+                    class="rounded-lg p-2 text-indigo-600 hover:bg-indigo-50" title="Edit Course">
                     <i class="fa-solid fa-pen-to-square"></i>
                 </a>
 
                 <a href="{% url 'courses:course_delete' course.pk %}"
-                   class="rounded-lg p-2 text-red-600 hover:bg-red-50"
-                   title="Delete Course">
+                    class="rounded-lg p-2 text-red-600 hover:bg-red-50" title="Delete Course">
                     <i class="fa-solid fa-trash"></i>
                 </a>
 
