@@ -1,7 +1,9 @@
 from django import forms
 from .models import Course,Enrollment
 
+
 class CourseForm(forms.ModelForm):
+
     class Meta:
         model = Course
         fields = [
@@ -30,6 +32,22 @@ class CourseForm(forms.ModelForm):
                 "class": "w-full rounded-lg border p-2",
             }),
         }
+
+    def clean_code(self):
+        code = self.cleaned_data["code"]
+
+        existing_course = Course.objects.filter(code__iexact=code)
+
+        if self.instance.pk:
+            existing_course = existing_course.exclude(pk=self.instance.pk)
+
+        if existing_course.exists():
+            raise forms.ValidationError(
+                "A course with this code already exists."
+            )
+
+        return code
+
         
         
 

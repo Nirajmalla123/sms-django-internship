@@ -12,8 +12,11 @@ from django.contrib import messages
 from django.views.decorators.http import require_http_methods
 
 from django.db.models.functions import Lower
+from django.core.paginator import Paginator
+ITEMS_PER_PAGE = 6
 
 # Create your views here.
+
 
 def student_list(request):
 
@@ -69,10 +72,33 @@ def student_list(request):
             students = students.filter(is_active=False)
 
 
+    # Pagination
+    paginator = Paginator(students, ITEMS_PER_PAGE)
+
+    page_number = request.GET.get("page")
+
+    page_obj = paginator.get_page(page_number)
+
+    page_range = list(
+        paginator.get_elided_page_range(
+            page_obj.number,
+            on_each_side=2,
+            on_ends=1
+        )
+    )
+
+    # Preserve filters and sorting
+    params = request.GET.copy()
+    params.pop("page", None)
+
+    querystring = params.urlencode()
 
     context = {
-        "students": students,
-        "total_students": students.count(),
+        "students": page_obj,
+        "page_obj": page_obj,
+        "page_range": page_range,
+        "total_students": paginator.count,
+        "querystring": f"{querystring}&" if querystring else "",
         "form": form,
         "sort": sort,
     }
