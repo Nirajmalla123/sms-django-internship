@@ -314,7 +314,7 @@ class StudentCreateView(SuccessMessageMixin, CreateView):
     model = Student
     form_class = StudentForm
     template_name = "students/student_form.html"
-    success_url = reverse_lazy("students:list")
+    success_url = reverse_lazy("students:student_list")
     success_message = "Student %(full_name)s was created successfully."
 
     def get_context_data(self, **kwargs):
@@ -364,7 +364,7 @@ class StudentDeleteView(DeleteView):
     model = Student
     template_name = "students/student_confirm_delete.html"
     context_object_name = "student"
-    success_url = reverse_lazy("students:list")
+    success_url = reverse_lazy("students:student_list")
 
     def form_valid(self, form):
         student_name = self.object.full_name

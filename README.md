@@ -9,7 +9,7 @@ The Student Management System is a Django-based web application developed to man
 - **Backend:** Python, Django
 - **Database:** SQLite
 - **Admin Dashboard:** Django Jazzmin
-- **Frontend:** HTML, CSS
+- **Frontend:** HTML, Tailwind CSS (CDN), JavaScript
 - **Version Control:** Git and GitHub
 
 ## Setup Instructions
@@ -145,6 +145,29 @@ The following customizations have been implemented:
 - Configured search fields, filters, displayed columns, and ordering for each model.
 - Set timestamp fields as read-only in the admin forms.
 - Customized the admin login page and dashboard appearance.
+
+
+## Dashboard Implementation (Week 3)
+
+The application includes a responsive dashboard built using Django templates and Tailwind CSS.
+
+### Dashboard Features
+
+- Five summary cards showing student, department, course, and enrollment statistics.
+- Recent five student registrations.
+- Recent five enrollments.
+- Responsive navigation bar and sidebar.
+- Mobile sidebar toggle.
+- Responsive tables with horizontal scrolling on smaller screens.
+
+### Dashboard Screenshots
+
+#### Desktop Dashboard
+![Dashboard Desktop](docs/screenshots/dashboard-desktop.png)
+
+#### Mobile Dashboard
+![Dashboard Mobile](docs/screenshots/dashboard-mobile.png)
+
 
 ### Screenshots
 

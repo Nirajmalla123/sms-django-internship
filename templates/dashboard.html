@@ -1,0 +1,126 @@
+
+{% extends "base.html" %}
+
+{% block title %}Dashboard | Student Management System{% endblock %}
+
+{% block content %}
+<div class="space-y-8">
+
+    <!-- Dashboard Heading -->
+    <div>
+        <h1 class="text-2xl font-bold text-slate-800">Dashboard</h1>
+        <p class="mt-1 text-sm text-slate-500">
+            Overview of your Student Management System.
+        </p>
+    </div>
+
+    <!-- Statistics Cards -->
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+
+        <div class="rounded-xl bg-white p-5 shadow-sm border border-slate-200">
+            <p class="text-sm text-slate-500">Total Students</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-800">{{ total_students }}</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-5 shadow-sm border border-slate-200">
+            <p class="text-sm text-slate-500">Active Students</p>
+            <h2 class="mt-2 text-3xl font-bold text-green-600">{{ active_students }}</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-5 shadow-sm border border-slate-200">
+            <p class="text-sm text-slate-500">Departments</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-800">{{ total_departments }}</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-5 shadow-sm border border-slate-200">
+            <p class="text-sm text-slate-500">Courses</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-800">{{ total_courses }}</h2>
+        </div>
+
+        <div class="rounded-xl bg-white p-5 shadow-sm border border-slate-200">
+            <p class="text-sm text-slate-500">Enrollments</p>
+            <h2 class="mt-2 text-3xl font-bold text-slate-800">{{ total_enrollments }}</h2>
+        </div>
+
+    </div>
+
+    <!-- Recent Students -->
+    <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-200 p-5">
+            <h2 class="font-semibold text-lg">Recent Student Registrations</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                        <th class="px-5 py-3">Student</th>
+                        <th class="px-5 py-3">Email</th>
+                        <th class="px-5 py-3">Department</th>
+                        <th class="px-5 py-3">Joined At</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+                    {% for student in recent_students %}
+                    <tr>
+                        <td class="px-5 py-3 font-medium">{{ student.full_name }}</td>
+                        <td class="px-5 py-3">{{ student.email }}</td>
+                        <td class="px-5 py-3">{{ student.department }}</td>
+                        <td class="px-5 py-3">{{ student.joined_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-5 py-8 text-center text-slate-500">
+                            No students registered yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Recent Enrollments -->
+    <section class="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div class="border-b border-slate-200 p-5">
+            <h2 class="font-semibold text-lg">Recent Enrollments</h2>
+        </div>
+
+        <div class="overflow-x-auto">
+            <table class="w-full min-w-[600px] text-sm text-left">
+                <thead class="bg-slate-50 text-slate-600">
+                    <tr>
+                        <th class="px-5 py-3">Student</th>
+                        <th class="px-5 py-3">Course</th>
+                        <th class="px-5 py-3">Status</th>
+                        <th class="px-5 py-3">Enrolled At</th>
+                    </tr>
+                </thead>
+
+                <tbody class="divide-y divide-slate-100">
+                    {% for enrollment in recent_enrollments %}
+                    <tr>
+                        <td class="px-5 py-3 font-medium">{{ enrollment.student.full_name }}</td>
+                        <td class="px-5 py-3">{{ enrollment.course.title }}</td>
+                        <td class="px-5 py-3">
+                            <span class="rounded-full bg-blue-100 px-3 py-1 text-xs font-medium text-blue-700">
+                                {{ enrollment.status|title }}
+                            </span>
+                        </td>
+                        <td class="px-5 py-3">{{ enrollment.enrolled_at|date:"M d, Y" }}</td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="4" class="px-5 py-8 text-center text-slate-500">
+                            No enrollments yet.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+</div>
+{% endblock %}

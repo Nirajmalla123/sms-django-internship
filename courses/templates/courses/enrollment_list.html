@@ -23,6 +23,66 @@
             + Add Enrollment
         </a>
     </div>
+
+
+<!-- Search, Filter and Sorting -->
+<form method="GET" class="rounded-xl bg-white p-4 shadow">
+    <div class="grid grid-cols-1 gap-3 md:grid-cols-4">
+
+        <!-- Search -->
+        <input
+            type="text"
+            name="q"
+            value="{{ q }}"
+            placeholder="Search student or course..."
+            class="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        >
+
+        <!-- Status Filter -->
+        <select
+            name="status"
+            class="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        >
+            <option value="">All Status</option>
+            <option value="enrolled" {% if status == "enrolled" %}selected{% endif %}>Enrolled</option>
+            <option value="completed" {% if status == "completed" %}selected{% endif %}>Completed</option>
+            <option value="dropped" {% if status == "dropped" %}selected{% endif %}>Dropped</option>
+        </select>
+
+        <!-- Sorting -->
+        <select
+            name="sort"
+            class="rounded-lg border border-slate-300 px-3 py-2 text-sm"
+        >
+            <option value="newest" {% if sort == "newest" %}selected{% endif %}>Newest First</option>
+            <option value="oldest" {% if sort == "oldest" %}selected{% endif %}>Oldest First</option>
+            <option value="student" {% if sort == "student" %}selected{% endif %}>Student A-Z</option>
+            <option value="-student" {% if sort == "-student" %}selected{% endif %}>Student Z-A</option>
+            <option value="course" {% if sort == "course" %}selected{% endif %}>Course A-Z</option>
+            <option value="-course" {% if sort == "-course" %}selected{% endif %}>Course Z-A</option>
+            <option value="status" {% if sort == "status" %}selected{% endif %}>Status</option>
+        </select>
+
+        <!-- Buttons -->
+        <div class="flex gap-2">
+            <button
+                type="submit"
+                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700"
+            >
+                Search
+            </button>
+
+            <a
+                href="{% url 'courses:enrollment_list' %}"
+                class="rounded-lg border border-slate-300 px-4 py-2 text-sm hover:bg-slate-50"
+            >
+                Clear
+            </a>
+        </div>
+
+    </div>
+</form>
+
 <!-- enrollment Table -->
     <div class="overflow-x-auto rounded-xl bg-white shadow">
 
@@ -99,6 +159,8 @@
             </tbody>
 
         </table>
+
+        {% include "includes/pagination.html" %}
 
     </div>
 

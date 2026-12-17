@@ -18,11 +18,15 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import include, path
+
+from .views import dashboard
+
 urlpatterns = [
     path('admin/', admin.site.urls),
     path("departments/", include("departments.urls")),
-    path("", include("students.urls")),
+    path("students/", include("students.urls")),
     path("courses/", include("courses.urls")),
+    path("", dashboard, name="dashboard"),
 ]
 if settings.DEBUG:
     urlpatterns += static(

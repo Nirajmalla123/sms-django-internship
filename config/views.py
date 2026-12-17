@@ -1,0 +1,32 @@
+
+from django.shortcuts import render
+
+from students.models import Student
+from departments.models import Department
+from courses.models import Course, Enrollment
+
+
+def dashboard(request):
+    context = {
+        "total_students": Student.objects.count(),
+
+        "active_students": Student.objects.filter(
+            is_active=True
+        ).count(),
+
+        "total_departments": Department.objects.count(),
+
+        "total_courses": Course.objects.count(),
+
+        "total_enrollments": Enrollment.objects.count(),
+
+        "recent_students": Student.objects.select_related(
+            "department"
+        ).order_by("-joined_at")[:5],
+
+        "recent_enrollments": Enrollment.objects.select_related(
+            "student", "course"
+        ).order_by("-enrolled_at")[:5],
+    }
+
+    return render(request, "dashboard.html", context)

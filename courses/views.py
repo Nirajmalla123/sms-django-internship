@@ -12,6 +12,9 @@ from .forms import CourseForm, EnrollmentForm
 from departments.models import Department
 from django.core.paginator import Paginator
 ITEMS_PER_PAGE = 3
+ENROLLMENT_ITEMS_PER_PAGE = 10
+
+from django.db.models.functions import Lower
 
 # Create your views here.
 
@@ -198,15 +201,98 @@ def course_delete(request, pk):
     
     
     # Enrollment List
-def enrollment_list(request):
-    enrollments = Enrollment.objects.select_related(
-        "student",
-        "course"
-    ).all()
 
-    return render(request, "courses/enrollment_list.html", {
-        "enrollments": enrollments,
-    })
+def enrollment_list(request):
+
+    # 1. Get all enrollments
+    enrollments = Enrollment.objects.select_related(
+        "student", "course"
+    )
+
+    # 2. Search
+    q = request.GET.get("q", "").strip()
+
+    if q:
+        enrollments = enrollments.filter(
+            Q(student__full_name__icontains=q) |
+            Q(student__roll_number__icontains=q) |
+            Q(course__title__icontains=q) |
+            Q(course__code__icontains=q)
+        )
+
+    # 3. Filter by status
+    status = request.GET.get("status", "")
+
+    if status:
+        enrollments = enrollments.filter(status=status)
+
+    # 4. Sorting
+    sort = request.GET.get("sort", "newest")
+
+    if sort == "student":
+        enrollments = enrollments.order_by(
+            Lower("student__full_name"), "id"
+        )
+
+    elif sort == "-student":
+        enrollments = enrollments.order_by(
+            Lower("student__full_name").desc(), "id"
+        )
+
+    elif sort == "course":
+        enrollments = enrollments.order_by(
+            Lower("course__title"), "id"
+        )
+
+    elif sort == "-course":
+        enrollments = enrollments.order_by(
+            Lower("course__title").desc(), "id"
+        )
+
+    elif sort == "oldest":
+        enrollments = enrollments.order_by("enrolled_at", "id")
+
+    elif sort == "status":
+        enrollments = enrollments.order_by("status", "id")
+
+    else:
+        sort = "newest"
+        enrollments = enrollments.order_by("-enrolled_at", "-id")
+
+    # 5. Pagination
+    paginator = Paginator(enrollments, ENROLLMENT_ITEMS_PER_PAGE)
+
+    page_number = request.GET.get("page")
+
+    page_obj = paginator.get_page(page_number)
+
+    page_range = list(
+        paginator.get_elided_page_range(
+            page_obj.number,
+            on_each_side=2,
+            on_ends=1
+        )
+    )
+
+    # 6. Preserve search, status and sorting parameters
+    params = request.GET.copy()
+    params.pop("page", None)
+
+    querystring = params.urlencode()
+
+    # 7. Prepare template context
+    context = {
+        "enrollments": page_obj,
+        "page_obj": page_obj,
+        "page_range": page_range,
+        "total_enrollments": paginator.count,
+        "querystring": f"{querystring}&" if querystring else "",
+        "q": q,
+        "status": status,
+        "sort": sort,
+    }
+
+    return render(request, "courses/enrollment_list.html", context)
 
 
 # Enrollment Create
