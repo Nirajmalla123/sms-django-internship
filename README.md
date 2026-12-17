@@ -241,3 +241,13 @@ Cross-Origin-Opener-Policy: same-origin
 
 ### Desktop View (1280px)
 ![Desktop View](docs/screenshots/desktop.png)
+
+
+### Pagination Behavior
+
+The Student List has two pagination implementations:
+
+- **Function-Based View (FBV):** Uses Django's `Paginator.get_page()`. Invalid page numbers, such as `?page=999` or `?page=abc`, are handled gracefully. It displays the last or first available page, respectively.
+- **Class-Based View (CBV):** Uses Django's built-in `ListView` pagination. Invalid page numbers return HTTP 404.
+
+Both implementations display 10 students per page.
