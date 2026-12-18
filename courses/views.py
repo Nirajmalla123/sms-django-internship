@@ -17,23 +17,6 @@ ENROLLMENT_ITEMS_PER_PAGE = 10
 from django.db.models.functions import Lower
 
 # Create your views here.
-
-
-
-# def course_list(request):
-
-
-#     context = {
-#         "courses": courses,
-#     }
-
-#     return render(request, "courses/course_list.html", context)
-
-
-
-
-
-
 def course_list(request):
 
   
@@ -194,13 +177,8 @@ def course_delete(request, pk):
 
 
     
-    
-    
-    
-    
-    
-    
-    # Enrollment List
+
+ # Enrollment List
 
 def enrollment_list(request):
 

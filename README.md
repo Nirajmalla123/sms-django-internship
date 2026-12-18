@@ -169,7 +169,7 @@ The application includes a responsive dashboard built using Django templates and
 ![Dashboard Mobile](docs/screenshots/dashboard-mobile.png)
 
 
-### Screenshots
+### Admin Screenshots 
 
 Screenshots of the customized admin panel are available in the `docs/screenshots/` folder.
 
@@ -274,3 +274,24 @@ The Student List has two pagination implementations:
 - **Class-Based View (CBV):** Uses Django's built-in `ListView` pagination. Invalid page numbers return HTTP 404.
 
 Both implementations display 10 students per page.
+
+
+## Screenshots
+
+All application screenshots are available in [`docs/screenshots/`](docs/screenshots/).
+
+| Page | Screenshot |
+|---|---|
+| Dashboard | [View](docs/screenshots/dashboard.png) |
+| Student List | [View](docs/screenshots/student-lst.png) |
+| Department List | [View](docs/screenshots/department-lst.png) |
+| Course List | [View](docs/screenshots/course-lst.png) |
+| Enrollment List | [View](docs/screenshots/enrollment-lst.png) |
+| Student Detail | [View](docs/screenshots/student-detail.png) |
+| Student Form | [View](docs/screenshots/student-form.png) |
+| Student Pagination | [View](docs/screenshots/student-pagination.png) |
+| Department Form | [View](docs/screenshots/department-form.png) |
+| Department Delete Conformation | [View](docs/screenshots/department-delete-conformation.png) |
+| Enrollment Form | [View](docs/screenshots/enrollment-form.png) |
+| Enrollment Delete Conformation | [View](docs/screenshots/enrollment-delete-conformation.png) |
+| Mobile Sidebar | [View](docs/screenshots/mobile-sidebar.png) |

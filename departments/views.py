@@ -6,7 +6,6 @@ from .models import Department
 from django.contrib import messages
 from django.db.models import ProtectedError
 
-from .forms import DepartmentForm
 
 # Create your views here.
 
