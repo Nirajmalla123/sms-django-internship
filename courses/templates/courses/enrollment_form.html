@@ -30,9 +30,11 @@
                 {{ field }}
 
                 {% if field.errors %}
-                    <p class="mt-1 text-sm text-red-600">
-                        {{ field.errors }}
-                    </p>
+                    {% for error in field.errors %}
+                        <p class="mt-1 text-sm font-medium text-red-600">
+                            {{ error }}
+                        </p>
+                    {% endfor %}
                 {% endif %}
 
             </div>

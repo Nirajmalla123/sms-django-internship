@@ -6,7 +6,7 @@ class Student(models.Model):
     full_name = models.CharField(max_length=150)
     email = models.EmailField(unique=True)
     roll_number = models.CharField(max_length=30, unique=True)
-    department = models.ForeignKey(Department, on_delete=models.CASCADE, related_name='students')
+    department = models.ForeignKey(Department, on_delete=models.PROTECT, related_name='students')
     date_of_birth = models.DateField()
     phone = models.CharField(max_length=15, blank=True)
     profile_image = models.ImageField(upload_to="students/", blank=True, null=True)

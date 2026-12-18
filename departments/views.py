@@ -7,6 +7,7 @@ from django.contrib import messages
 from django.db.models import ProtectedError
 
 from .forms import DepartmentForm
+
 # Create your views here.
 
 def department_list(request):
@@ -96,19 +97,24 @@ def department_create(request):
 
 
 def department_delete(request, pk):
-
     department = get_object_or_404(Department, pk=pk)
 
     if request.method == "POST":
-
         department_name = department.name
 
-        department.delete()
+        try:
+            department.delete()
 
-        messages.success(
-            request,
-            f"Department {department_name} and its related students and courses were deleted successfully."
-        )
+            messages.success(
+                request,
+                f"Department {department_name} and its related courses were deleted successfully."
+            )
+
+        except ProtectedError:
+            messages.error(
+                request,
+                f"Cannot delete department {department_name} because students are assigned to it."
+            )
 
         return redirect("departments:department_list")
 
@@ -123,6 +129,7 @@ def department_delete(request, pk):
         "departments/department_confirm_delete.html",
         context
     )
+
     
 def department_update(request, pk):
 

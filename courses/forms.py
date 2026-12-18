@@ -53,6 +53,7 @@ class CourseForm(forms.ModelForm):
 
 
 
+
 class EnrollmentForm(forms.ModelForm):
     class Meta:
         model = Enrollment
@@ -69,3 +70,13 @@ class EnrollmentForm(forms.ModelForm):
                 "class": "w-full rounded-lg border p-2",
             }),
         }
+
+    def clean_student(self):
+        student = self.cleaned_data.get("student")
+
+        if student and not student.is_active:
+            raise forms.ValidationError(
+                "Inactive students cannot enroll in courses."
+            )
+
+        return student
